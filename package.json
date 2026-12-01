@@ -5,9 +5,9 @@
   "homepage": "https://github.com/RTongue/aoc-2026#readme",
   "scripts": {
     "bootstrap": "plop day",
-    "day": "node -e \"require('child_process').execSync('ts-node --swc day' + process.argv[1] + '/index.ts', { stdio: 'inherit' })\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "test:day": "node -e \"require('child_process').execSync('jest day' + process.argv[1] + '/', { stdio: 'inherit' })\""
+    "day": "node -e \"require('child_process').execSync('tsx day' + process.argv[1] + '/index.ts', { stdio: 'inherit' })\"",
+    "test": "vitest run",
+    "test:day": "node -e \"require('child_process').execSync('vitest run day' + process.argv[1] + '/', { stdio: 'inherit' })\""
   },
   "repository": {
     "type": "git",
@@ -21,15 +21,11 @@
     "axios": "^1.13.2"
   },
   "devDependencies": {
-    "@swc/cli": "^0.7.9",
-    "@swc/core": "^1.15.3",
-    "@swc/jest": "^0.2.39",
-    "@types/jest": "^30.0.0",
     "@types/node": "^24.10.1",
-    "jest": "^30.2.0",
     "plop": "^4.0.4",
-    "ts-node": "^10.9.2",
     "tslib": "^2.8.1",
-    "typescript": "^5.9.3"
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }
