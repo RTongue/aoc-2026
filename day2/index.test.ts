@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { solvePartOne, solvePartTwo } from './solve'
+import { solvePartOne, solvePartTwo, rearrange, getDistance } from './solve'
 
 describe('Day 2', () => {
   describe('part one', () => {
@@ -25,9 +25,34 @@ describe('Day 2', () => {
   })
 
   describe('part two', () => {
-    it('solves for example input', () => {
-      const answer = solvePartTwo(``)
-      expect(answer).toEqual(0)
+    it('has a helper to get distance', () => {
+      const distance = getDistance(0, 'r')
+      expect(distance).toEqual(6)
+    })
+
+    it('has a helper to optimize instructions', () => {
+      const optimized = rearrange('rybryb')
+      expect(optimized).toEqual('rrbbyy')
+    })
+
+    it('solves for example input 1 rybryb', () => {
+      const answer = solvePartTwo(`rybryb`)
+      expect(answer).toEqual(32)
+    })
+
+    it('solves for example input 2 vrvbvg', () => {
+      const answer = solvePartTwo(`vrvbvg`)
+      expect(answer).toEqual(33)
+    })
+
+    it('solves for example input 3 groovyyoyo', () => {
+      const answer = solvePartTwo(`groovyyoyo`)
+      expect(answer).toEqual(55)
+    })
+
+    it('solves for example input 4 roygbvroygbvroygbv', () => {
+      const answer = solvePartTwo(`roygbvroygbvroygbv`)
+      expect(answer).toEqual(103)
     })
   })
 })
